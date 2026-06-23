@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR-код арқылы мәзір ұсынатын мейрамхана жүйесі</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', sans-serif;
+        }
+        .section-header {
+            position: relative;
+        }
+        .section-header:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #0F766E, #14B8A6);
+            border-radius: 9999px;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #14B8A6;
+            transform: translateY(-2px);
+        }
+        .slide {
+            scroll-snap-align: start;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-teal-700 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">QR</div>
+                <div>
+                    <span class="font-bold text-xl">QR Menu</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="nav-link">Жоба туралы</a>
+                <a href="#relevance" class="nav-link">Өзектілігі</a>
+                <a href="#goals" class="nav-link">Мақсаттар</a>
+                <a href="#how" class="nav-link">Жұмыс принципі</a>
+                <a href="#advantages" class="nav-link">Артықшылықтар</a>
+                <a href="#swot" class="nav-link">SWOT</a>
+            </div>
+            <a href="#contact" 
+               class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-2xl text-sm font-semibold transition">
+                Байланыс
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen bg-gradient-to-br from-zinc-900 via-teal-950 to-zinc-900 text-white flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(at_top_right,#14b8a6_0%,transparent_50%)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-3xl text-sm">
+                    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                    Цифрлық шешім
+                </div>
+                
+                <h1 class="hero-title text-5xl md:text-6xl leading-tight font-bold">
+                    QR-код арқылы<br>мәзір ұсынатын<br>мейрамхана жүйесі
+                </h1>
+                
+                <div class="text-xl text-zinc-300">
+                    Орындаған: Өтеген Айдана, Омарбек Айым, Саматов Нұралы<br>
+                    <span class="text-teal-400">Топ: ИиИИ-25-1к</span>
+                </div>
+                
+                <div class="flex gap-4">
+                    <a href="#about" 
+                       class="bg-white text-zinc-900 px-8 py-4 rounded-2xl font-semibold flex items-center gap-3 hover:shadow-xl transition">
+                        Жоба туралы
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
+                    <a href="#demo" 
+                       class="border border-white/70 hover:bg-white/10 px-8 py-4 rounded-2xl font-semibold transition">
+                        Демоны көру
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex justify-center">
+                <div class="relative">
+                    <div class="w-80 h-80 bg-white/10 backdrop-blur-3xl rounded-[4rem] border border-white/20 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="mx-auto w-40 h-40 bg-white rounded-3xl flex items-center justify-center shadow-2xl">
+                                <div class="text-6xl">📱</div>
+                            </div>
+                            <div class="mt-6 text-sm uppercase tracking-widest">QR сканерлеу</div>
+                        </div>
+                    </div>
+                    <!-- Decorative circles -->
+                    <div class="absolute -top-10 -right-10 w-32 h-32 border border-teal-400/30 rounded-full"></div>
+                    <div class="absolute -bottom-8 -left-8 w-40 h-40 border border-teal-400/20 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+            <div class="text-xs tracking-widest opacity-70 mb-2">ТӨМЕН СКРОЛЛ</div>
+            <i class="fas fa-chevron-down animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- Жобаның сипаттамасы -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-5">
+                    <div class="sticky top-28">
+                        <span class="text-teal-600 font-semibold tracking-wider">01 / СИПАТТАМА</span>
+                        <h2 class="section-header text-4xl font-bold mt-4">Жобаның сипаттамасы</h2>
+                        <div class="h-1 w-16 bg-teal-600 mt-6"></div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-8 text-lg leading-relaxed">
+                    <p>Бұл жоба мейрамханаларда қағаз мәзірдің орнына QR-код арқылы цифрлық мәзір ұсынуға арналған. Клиент QR-кодты телефон камерасымен сканерлеп, тағамдардың атауын, бағасын, сипаттамасын және суреттерін көре алады.</p>
+                    <p>Жүйе клиенттерге тапсырыс беру процесін жеңілдетіп, мейрамхана қызметкерлерінің жұмысын тиімді ұйымдастыруға көмектеседі.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6 pt-8">
+                        <div class="bg-zinc-100 p-8 rounded-3xl">
+                            <h4 class="font-semibold text-teal-700 mb-4">Негізгі ерекшеліктер:</h4>
+                            <ul class="space-y-3 text-base">
+                                <li class="flex items-start gap-3"><span class="text-emerald-500 mt-1">✔</span> QR-код арқылы жылдам қолжетімділік</li>
+                                <li class="flex items-start gap-3"><span class="text-emerald-500 mt-1">✔</span> Тағамдардың толық сипаттамасы</li>
+                                <li class="flex items-start gap-3"><span class="text-emerald-500 mt-1">✔</span> Бірнеше тілде пайдалану</li>
+                                <li class="flex items-start gap-3"><span class="text-emerald-500 mt-1">✔</span> Акциялар мен жеңілдіктер</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Өзектілігі -->
+    <section id="relevance" class="py-24 bg-zinc-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-5">
+                    <span class="text-teal-400 font-semibold tracking-wider">02 / ӨЗЕКТІЛІК</span>
+                    <h2 class="section-header text-4xl font-bold mt-4 text-white">Бизнес-идеяның өзектілігі</h2>
+                </div>
+                <div class="md:col-span-7">
+                    <p class="text-xl">Қазіргі таңда цифрлық технологиялар қарқынды дамып келеді. Қызмет көрсету саласындағы мекемелер де заманауи технологияларды қолдануға көшуде.</p>
+                    
+                    <div class="mt-12 grid md:grid-cols-2 gap-8">
+                        <div class="bg-white/10 p-8 rounded-3xl">
+                            <h4 class="font-semibold mb-6 text-lg">Қазіргі мәселелер:</h4>
+                            <ul class="space-y-4">
+                                <li class="flex gap-4"><span class="text-red-400">✗</span> Қағаз мәзір тез тозады</li>
+                                <li class="flex gap-4"><span class="text-red-400">✗</span> Мәзірді жаңарту қымбат</li>
+                                <li class="flex gap-4"><span class="text-red-400">✗</span> Тапсырыс кезінде қателер</li>
+                                <li class="flex gap-4"><span class="text-red-400">✗</span> Қызмет көрсету уақыты ұзақ</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gradient-to-br from-teal-600 to-teal-700 p-8 rounded-3xl flex flex-col justify-center">
+                            <p class="text-xl font-medium">Бұл жоба аталған мәселелерді шешуге және мейрамхана жұмысын тиімді етуге бағытталған.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Мақсаттар -->
+    <section id="goals" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-teal-600 font-semibold">03 / МАҚСАТТАР</span>
+                <h2 class="text-4xl font-bold mt-3">Жобаның мақсаты мен міндеттері</h2>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-zinc-100 rounded-3xl p-10">
+                    <h3 class="text-2xl font-semibold mb-6">Жобаның мақсаты:</h3>
+                    <p class="text-lg">Мейрамханалардың қызмет көрсету сапасын арттыру, заманауи технологияларды енгізу және клиенттерге ыңғайлы қызмет ұсыну.</p>
+                    
+                    <div class="mt-12">
+                        <h4 class="font-semibold mb-6 text-xl">Міндеттері:</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-4 bg-white p-6 rounded-2xl">
+                                <span class="text-3xl">1️⃣</span>
+                                <div>QR-код жүйесін енгізу</div>
+                            </div>
+                            <div class="flex items-start gap-4 bg-white p-6 rounded-2xl">
+                                <span class="text-3xl">2️⃣</span>
+                                <div>Онлайн мәзір жасау</div>
+                            </div>
+                            <div class="flex items-start gap-4 bg-white p-6 rounded-2xl">
+                                <span class="text-3xl">3️⃣</span>
+                                <div>Тапсырыс беру процесін жеңілдету</div>
+                            </div>
+                            <div class="flex items-start gap-4 bg-white p-6 rounded-2xl">
+                                <span class="text-3xl">4️⃣</span>
+                                <div>Қызмет көрсету уақытын қысқарту</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Жұмыс принципі -->
+    <section id="how" class="py-24 bg-teal-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-teal-600 font-semibold">04 / ҚАЛАЙ ЖҰМИС ІСТЕЙДІ</span>
+                <h2 class="text-4xl font-bold mt-3">Жүйенің жұмыс істеу принципі</h2>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <ol class="space-y-8">
+                    <li class="flex gap-8 bg-white p-8 rounded-3xl shadow-sm">
+                        <div class="w-12 h-12 bg-teal-600 text-white rounded-2xl flex items-center justify-center font-bold flex-shrink-0">1</div>
+                        <div>Клиент үстелдегі QR-кодты сканерлейді</div>
+                    </li>
+                    <li class="flex gap-8 bg-white p-8 rounded-3xl shadow-sm">
+                        <div class="w-12 h-12 bg-teal-600 text-white rounded-2xl flex items-center justify-center font-bold flex-shrink-0">2</div>
+                        <div>Телефонда онлайн мәзір ашылады</div>
+                    </li>
+                    <li class="flex gap-8 bg-white p-8 rounded-3xl shadow-sm">
+                        <div class="w-12 h-12 bg-teal-600 text-white rounded-2xl flex items-center justify-center font-bold flex-shrink-0">3</div>
+                        <div>Клиент қажетті тағамды таңдайды және себетке қосады</div>
+                    </li>
+                    <li class="flex gap-8 bg-white p-8 rounded-3xl shadow-sm">
+                        <div class="w-12 h-12 bg-teal-600 text-white rounded-2xl flex items-center justify-center font-bold flex-shrink-0">4</div>
+                        <div>Тапсырыс ас үйге автоматты түрде жіберіледі</div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Артықшылықтар -->
+    <section id="advantages" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-teal-600 font-semibold">05 / АРТЫҚШЫЛЫҚТАР</span>
+                <h2 class="text-4xl font-bold mt-3">Бұл жобаның негізгі артықшылықтары</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-50 p-8 rounded-3xl hover:shadow-xl transition">
+                    <div class="text-5xl mb-6">⚡</div>
+                    <h4 class="font-semibold text-xl">Қызмет көрсету жылдамдайды</h4>
+                </div>
+                <div class="bg-zinc-50 p-8 rounded-3xl hover:shadow-xl transition">
+                    <div class="text-5xl mb-6">🌱</div>
+                    <h4 class="font-semibold text-xl">Қағаз шығыны азаяды</h4>
+                </div>
+                <div class="bg-zinc-50 p-8 rounded-3xl hover:shadow-xl transition">
+                    <div class="text-5xl mb-6">📱</div>
+                    <h4 class="font-semibold text-xl">Қолдануға ыңғайлы</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SWOT -->
+    <section id="swot" class="py-24 bg-zinc-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">SWOT-талдау</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Strengths & Weaknesses -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8 text-teal-400">Күшті жақтары / Әлсіз жақтары</h3>
+                    <div class="bg-white/10 rounded-3xl p-8">
+                        <table class="w-full">
+                            <tr class="border-b border-white/20">
+                                <td class="py-4 font-medium">Қызмет көрсету жылдам</td>
+                                <td class="py-4 text-right text-red-300">Интернетке тәуелді</td>
+                            </tr>
+                            <tr class="border-b border-white/20">
+                                <td class="py-4 font-medium">Қағаз шығыны азаяды</td>
+                                <td class="py-4 text-right text-red-300">Бастапқы инвестиция қажет</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 font-medium">Бірнеше тілді қолдайды</td>
+                                <td class="py-4 text-right text-red-300">Смартфон қажет</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Opportunities & Threats -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8 text-teal-400">Мүмкіндіктер / Қауіптер</h3>
+                    <div class="bg-white/10 rounded-3xl p-8">
+                        <table class="w-full">
+                            <tr class="border-b border-white/20">
+                                <td class="py-4 font-medium">Қазақстан бойынша тарату</td>
+                                <td class="py-4 text-right text-red-300">Бәсекелестердің көбеюі</td>
+                            </tr>
+                            <tr class="border-b border-white/20">
+                                <td class="py-4 font-medium">Мобильді қосымша әзірлеу</td>
+                                <td class="py-4 text-right text-red-300">Киберқауіпсіздік мәселелері</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 font-medium">Орталық Азия нарығына шығу</td>
+                                <td class="py-4 text-right text-red-300">Техникалық ақаулар</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Қорытынды -->
+    <section class="py-32 bg-gradient-to-br from-teal-700 to-teal-900 text-white text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-5xl font-bold mb-10">Қорытынды</h2>
+            <p class="text-2xl leading-relaxed opacity-90">
+                QR-код арқылы мәзір ұсынатын жүйе — мейрамханалардың жұмысын жеңілдететін, шығынды азайтатын және клиенттерге ыңғайлы қызмет ұсынатын заманауи цифрлық жоба.
+            </p>
+            <div class="mt-16 text-3xl">Назарларыңызға рақмет!</div>
+            
+            <div class="mt-20 flex justify-center gap-8 text-4xl">
+                <i class="fab fa-instagram hover:scale-110 transition"></i>
+                <i class="fab fa-telegram hover:scale-110 transition"></i>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-zinc-900 text-zinc-400 py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p>© 2026 QR Menu Kazakhstan. Барлық құқықтар қорғалған.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded
+        console.log("%cQR Menu сайты дайын! 🎉", "color: #14b8a6; font-size: 16px; font-weight: bold");
+    </script>
+</body>
+</html>
